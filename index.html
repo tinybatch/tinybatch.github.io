@@ -24,26 +24,26 @@
     body {margin:0;color:#2a2923;font-family:"Helvetica Neue",Arial,sans-serif}
     body {display:grid;place-items:center;min-height:100vh;min-height:100dvh}
     main {
-      position:relative;
-      --unit:min(6.6px,1vw,1.12vh);
-      --unit:min(6.6px,1vw,1.12dvh);
-      width:calc(100 * var(--unit));
-      height:calc(66 * var(--unit));
+      display:grid;
+      justify-items:center;
+      width:min(100%,660px);
+      --gap:clamp(28px,min(7vw,7vh),48px);
+      --fruit:clamp(24px,min(6.38vw,8vh),42px);
+      row-gap:var(--gap);
     }
-    header,footer,h1,svg {position:absolute;left:50%;transform:translate(-50%,-50%);margin:0;text-align:center;white-space:nowrap}
-    header {top:10%;font-size:15px;letter-spacing:-.041em}
-    footer {top:90.4%;font-size:10px;letter-spacing:.308em}
-    h1 {top:73%;font:500 max(21px,calc(4.9 * var(--unit)))/1.041 "Cormorant Garamond",serif;letter-spacing:-.01224em}
-    svg {top:50%}
-    .apple {width:calc(11.6 * var(--unit))}
-    .breeze {width:100%;height:100%}
-    .wind {fill:none;stroke:#38382f;stroke-width:1;vector-effect:non-scaling-stroke;stroke-linecap:round;animation:air 9s ease-in-out infinite alternate}
-    .wind:nth-child(even) {animation-delay:-8s}
+    header {font-size:15px;letter-spacing:-.041em}
+    footer {font-size:10px;letter-spacing:.308em;padding-left:.308em}
+    h1 {margin:0;text-align:center;font:500 clamp(21px,4.6vw,31px)/1.16 "Cormorant Garamond",serif;letter-spacing:-.012em}
+    .art {position:relative;width:100%;height:calc(var(--fruit) * 1.273)}
+    svg {position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+    .apple {width:calc(var(--fruit) / .55)}
+    .breeze {width:100%}
+    .wind {fill:none;stroke:url(#fade);stroke-width:.6;vector-effect:non-scaling-stroke;stroke-linecap:round;animation:air 8s ease-in-out infinite alternate}
+    .wind:last-child {animation-delay:-7s}
     @keyframes air {from{transform:translateY(4px)}to{transform:translateY(-4px)}}
-    @media(max-width:500px) and (orientation:portrait) {
-      main {height:min(350px,65dvh)}
-      .apple {width:54px}
-      .breeze {height:66vw}
+    @media(max-height:420px) {
+      main {--gap:5vh}
+      h1 {font-size:21px}
     }
     @media(prefers-reduced-motion:reduce) {.wind {animation:none}}
   </style>
@@ -51,9 +51,21 @@
 <body>
 <main>
   <header>tinybatch</header>
-  <svg class="breeze" aria-hidden="true" viewBox="0 0 1000 660" preserveAspectRatio="none">
-    <path class="wind" d="M45 443 C138 459 185 290 310 343 S389 359 423 344"/>
-    <path class="wind" d="M577 318 C678 223 748 430 856 322 S922 248 955 269"/>
+  <div class="art" aria-hidden="true">
+  <svg class="breeze" viewBox="0 0 1000 220">
+    <defs>
+      <linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="0" x2="1000" y1="0" y2="0">
+        <stop offset="0" stop-color="#34352e" stop-opacity="0"/>
+        <stop offset="0.23" stop-color="#34352e" stop-opacity="0.83"/>
+        <stop offset="0.43" stop-color="#34352e" stop-opacity="0.63"/>
+        <stop offset="0.5" stop-color="#34352e" stop-opacity="0"/>
+        <stop offset="0.57" stop-color="#34352e" stop-opacity="0.63"/>
+        <stop offset="0.77" stop-color="#34352e" stop-opacity="0.83"/>
+        <stop offset="1" stop-color="#34352e" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <path class="wind" d="M35 143 C136 158 188 66 262 86 S369 140 430 115"/>
+    <path class="wind" d="M570 106 C659 74 697 165 790 118 S902 47 965 62"/>
   </svg>
   <svg class="apple" aria-hidden="true" viewBox="3 -4 200 200">
     <polygon points="58,70 88,62 100,72 112,62 142,70 152,82 152,146 140,160 112,162 100,154 88,162 60,160 48,146 48,82" fill="#f08cc4" transform="translate(6 4)"/>
@@ -65,6 +77,7 @@
     <rect x="64" y="83.5" width="20" height="20" fill="#f08cc4"/>
     <rect x="62" y="82" width="20" height="20" fill="#86e2c8"/>
   </svg>
+  </div>
   <h1>a problem a day<br>keeps the brainrot away.</h1>
   <footer>COMING SOON</footer>
 </main>
