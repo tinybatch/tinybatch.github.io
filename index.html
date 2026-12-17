@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>tinybatch — coming soon</title>
-  <meta name="description" content="One small AI problem a day. Coming soon." />
+  <meta name="description" content="A problem a day keeps the brainrot away. One small AI problem a day, coming soon." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet" />
@@ -59,9 +59,13 @@
     .band strong { display: block; font-size: 17px; font-weight: 700; line-height: 1.02; }
     .band small { display: block; margin-top: 8px; font-size: 10.5px; font-weight: 600; }
     .body { padding: 26px 12px 4px; }
+    .wordmark {
+      margin-bottom: 12px; font-size: 13px; font-weight: 800; font-stretch: 125%;
+      letter-spacing: -.01em; color: var(--ink-soft);
+    }
     h1 {
-      margin: 0 0 14px; font-size: 58px; font-weight: 900; font-stretch: 64%;
-      line-height: .9; text-transform: uppercase;
+      margin: 0; font-size: 44px; font-weight: 900; font-stretch: 64%;
+      line-height: .92; text-transform: uppercase; text-wrap: balance;
     }
     p { margin: 0; font-size: 15px; line-height: 1.5; text-wrap: pretty; }
     footer {
@@ -91,17 +95,40 @@
               <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="2" />
               <feColorMatrix type="saturate" values="0" />
             </filter>
-            <clipPath id="sky"><rect width="380" height="196" /></clipPath>
+            <clipPath id="body"><path id="apple" d="M200 110 C 170 92, 118 100, 112 160 C 106 220, 150 268, 176 268 C 188 268, 192 262, 200 262 C 208 262, 212 268, 224 268 C 250 268, 294 220, 288 160 C 282 100, 230 92, 200 110 Z" /></clipPath>
+            <mask id="knockout">
+              <rect width="380" height="320" fill="#fff" />
+              <use href="#apple" fill="#000" transform="translate(22 -30) scale(.89)" />
+            </mask>
           </defs>
           <rect width="380" height="320" fill="#f6f1e6" />
           <g style="isolation:isolate">
-            <g id="dots" filter="url(#worn)" style="mix-blend-mode:multiply" fill="#5ec8e5"></g>
-            <!-- a sun coming up over the horizon, after references/04 -->
-            <g filter="url(#worn)" style="mix-blend-mode:multiply" clip-path="url(#sky)">
-              <circle cx="210" cy="196" r="104" fill="#ff48b0" />
-            </g>
-            <g style="mix-blend-mode:multiply" stroke="#f15060" stroke-width="2.2" opacity=".85">
-              <line x1="0" x2="380" y1="196" y2="196" />
+            <g mask="url(#knockout)"><g id="dots" filter="url(#worn)" style="mix-blend-mode:multiply" fill="#5ec8e5"></g></g>
+            <!-- a small robot apple: antenna for a stem, visor for a face, rivets for seeds -->
+            <g transform="translate(22 -30) scale(.89)">
+              <g filter="url(#worn)" style="mix-blend-mode:multiply">
+                <use href="#apple" fill="#ff48b0" />
+                <use href="#apple" fill="#f15060" opacity=".55" transform="translate(3 -2)" />
+              </g>
+              <g id="shade" clip-path="url(#body)" filter="url(#worn)" style="mix-blend-mode:multiply" fill="#f15060"></g>
+              <g filter="url(#worn)" style="mix-blend-mode:multiply">
+                <path d="M206 96 C 222 74, 248 72, 260 80 C 246 100, 222 106, 206 96 Z" fill="#00a95c" />
+                <line x1="200" y1="112" x2="203" y2="70" stroke="#1c1b19" stroke-width="5" stroke-linecap="round" />
+                <circle cx="203" cy="64" r="8" fill="#5ec8e5" stroke="#1c1b19" stroke-width="3" />
+              </g>
+              <g filter="url(#worn)">
+                <rect x="146" y="148" width="108" height="46" rx="20" fill="#1c1b19" />
+                <rect x="166" y="160" width="20" height="22" rx="6" fill="#5ec8e5" />
+                <rect x="214" y="160" width="20" height="22" rx="6" fill="#5ec8e5" />
+                <rect x="183" y="212" width="34" height="16" rx="4" fill="none" stroke="#1c1b19" stroke-width="3" />
+                <line x1="194" y1="213" x2="194" y2="227" stroke="#1c1b19" stroke-width="2.5" />
+                <line x1="206" y1="213" x2="206" y2="227" stroke="#1c1b19" stroke-width="2.5" />
+                <circle cx="130" cy="196" r="4.5" fill="#1c1b19" />
+                <circle cx="270" cy="196" r="4.5" fill="#1c1b19" />
+                <rect x="170" y="163" width="6" height="6" rx="2" fill="#f6f1e6" />
+                <rect x="218" y="163" width="6" height="6" rx="2" fill="#f6f1e6" />
+              </g>
+              <path d="M128 222 C 160 246, 240 246, 272 222" fill="none" stroke="#f6f1e6" stroke-width="2.5" stroke-dasharray="1 6" stroke-linecap="round" opacity=".9" />
             </g>
           </g>
           <rect width="380" height="320" filter="url(#grain)" opacity=".16" style="mix-blend-mode:multiply" />
@@ -115,11 +142,8 @@
     </div>
 
     <div class="body">
-      <h1>tinybatch</h1>
-      <p>
-        One small AI problem a day, from a different field each time. Everyone gets the same data,
-        the leaderboard runs until midnight, and then it starts again.
-      </p>
+      <div class="wordmark">tinybatch</div>
+      <h1>A problem a day keeps the brainrot away.</h1>
     </div>
 
     <footer>
@@ -138,20 +162,22 @@
       t ^= t + Math.imul(t ^ (t >>> 7), t | 61)
       return ((t ^ (t >>> 14)) >>> 0) / 4294967296
     }
-    const g = document.getElementById('dots')
     const ns = 'http://www.w3.org/2000/svg'
-    for (let i = 0; i < 16; i++) {
-      for (let j = 0; j < 19; j++) {
-        if (rand() < 0.3) continue
-        // dots grow toward the horizon, like light gathering before sunrise
-        const r = 1.6 + (i / 15) * 5.4 + rand() * 1.4
-        const c = document.createElementNS(ns, 'circle')
-        c.setAttribute('cx', j * 20 + 10)
-        c.setAttribute('cy', i * 20 + 10)
-        c.setAttribute('r', r.toFixed(2))
-        g.appendChild(c)
-      }
+    const dot = (parent, x, y, r) => {
+      const c = document.createElementNS(ns, 'circle')
+      c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', r.toFixed(2))
+      parent.appendChild(c)
     }
+    const field = document.getElementById('dots')
+    for (let i = 0; i < 16; i++)
+      for (let j = 0; j < 19; j++)
+        if (rand() > 0.3) dot(field, j * 20 + 10, i * 20 + 10, 1.4 + rand() * 3.6)
+    const shade = document.getElementById('shade')
+    for (let y = 96; y < 272; y += 7)
+      for (let x = 104; x < 296; x += 7) {
+        const t = (x - 150) / 140 + (y - 150) / 260 // darker toward the lower right
+        if (t > 0.15) dot(shade, x, y, Math.min(3.4, t * 3.2))
+      }
   </script>
 </body>
 </html>
