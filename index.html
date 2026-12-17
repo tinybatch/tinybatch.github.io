@@ -22,21 +22,28 @@
       background-blend-mode:multiply;
     }
     body {margin:0;color:#2a2923;font-family:"Helvetica Neue",Arial,sans-serif}
-    main {height:100vh;height:100dvh;position:relative;overflow:hidden;--unit:min(1vw,1.51515dvh)}
+    body {display:grid;place-items:center;min-height:100vh;min-height:100dvh}
+    main {
+      position:relative;
+      --unit:min(6.6px,1vw,1.12vh);
+      --unit:min(6.6px,1vw,1.12dvh);
+      width:calc(100 * var(--unit));
+      height:calc(66 * var(--unit));
+    }
     header,footer,h1,svg {position:absolute;left:50%;transform:translate(-50%,-50%);margin:0;text-align:center;white-space:nowrap}
-    header {top:max(10%,calc(env(safe-area-inset-top) + 14px));font-size:max(15px,calc(2.2 * var(--unit)));letter-spacing:-.041em}
-    footer {top:min(90.4%,calc(100% - env(safe-area-inset-bottom) - 12px));font-size:max(10px,calc(1.3 * var(--unit)));letter-spacing:.308em}
-    h1 {top:73%;font:500 calc(4.9 * var(--unit))/1.041 "Cormorant Garamond",serif;letter-spacing:-.01224em}
+    header {top:10%;font-size:15px;letter-spacing:-.041em}
+    footer {top:90.4%;font-size:10px;letter-spacing:.308em}
+    h1 {top:73%;font:500 max(21px,calc(4.9 * var(--unit)))/1.041 "Cormorant Garamond",serif;letter-spacing:-.01224em}
     svg {top:50%}
     .apple {width:calc(11.6 * var(--unit))}
-    .breeze {width:100%;height:calc(66 * var(--unit))}
-    .wind{fill:none;stroke:#38382f;stroke-width:1.25;stroke-linecap:round;animation:air 9s ease-in-out infinite alternate}
-.wind:nth-child(even){animation-delay:-8s}
-@keyframes air{from{transform:translateY(4px)}to{transform:translateY(-4px)}}
-
-    @media(max-aspect-ratio:1/1) {
-      main {--unit:min(1.44vw,1.51515dvh)}
-      .breeze {width:calc(100 * var(--unit))}
+    .breeze {width:100%;height:100%}
+    .wind {fill:none;stroke:#38382f;stroke-width:1;vector-effect:non-scaling-stroke;stroke-linecap:round;animation:air 9s ease-in-out infinite alternate}
+    .wind:nth-child(even) {animation-delay:-8s}
+    @keyframes air {from{transform:translateY(4px)}to{transform:translateY(-4px)}}
+    @media(max-width:500px) and (orientation:portrait) {
+      main {height:min(350px,65dvh)}
+      .apple {width:54px}
+      .breeze {height:66vw}
     }
     @media(prefers-reduced-motion:reduce) {.wind {animation:none}}
   </style>
@@ -45,8 +52,8 @@
 <main>
   <header>tinybatch</header>
   <svg class="breeze" aria-hidden="true" viewBox="0 0 1000 660" preserveAspectRatio="none">
-    <path class="wind" d="M-15 443 C138 459 185 290 310 343 S389 359 423 344"/>
-    <path class="wind" d="M577 318 C678 223 748 430 856 322 S971 263 1020 283"/>
+    <path class="wind" d="M45 443 C138 459 185 290 310 343 S389 359 423 344"/>
+    <path class="wind" d="M577 318 C678 223 748 430 856 322 S922 248 955 269"/>
   </svg>
   <svg class="apple" aria-hidden="true" viewBox="3 -4 200 200">
     <polygon points="58,70 88,62 100,72 112,62 142,70 152,82 152,146 140,160 112,162 100,154 88,162 60,160 48,146 48,82" fill="#f08cc4" transform="translate(6 4)"/>
